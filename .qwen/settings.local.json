@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -R components hooks lib app | head -80)",
+      "Bash(ls node_modules/next/dist/docs/ 2>/dev/null | head -40; cat package.json)"
+    ]
+  }
+}

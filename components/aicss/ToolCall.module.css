@@ -1,0 +1,145 @@
+/* ToolCall.module.css */
+/* Inline chip — horizontal by design, never a stacked card. */
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 22px;
+  max-width: 220px;
+  padding: 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-muted);
+  color: var(--color-muted-foreground);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.tool[data-state="running"] {
+  background: var(--color-accent);
+  border-color: var(--color-border);
+  color: var(--color-foreground);
+}
+
+.tool[data-state="success"] .icon {
+  color: var(--color-success);
+}
+
+.tool[data-state="error"] {
+  border-color: color-mix(in oklab, var(--color-destructive) 40%, transparent);
+}
+
+.tool[data-state="error"] .icon {
+  color: var(--color-destructive);
+}
+
+.tool[data-state="awaiting-approval"] {
+  border-color: color-mix(in oklab, var(--color-warning) 55%, transparent);
+  background: color-mix(in oklab, var(--color-warning) 10%, transparent);
+  color: var(--color-foreground);
+}
+
+.tool[data-state="awaiting-approval"] .icon {
+  color: var(--color-warning);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  color: var(--color-muted-foreground);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail {
+  max-width: 84px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+  opacity: 0.72;
+}
+
+.spinner {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1.5px solid
+    color-mix(in oklab, var(--color-muted-foreground) 30%, transparent);
+  border-top-color: var(--color-foreground);
+  animation: toolSpin 0.7s linear infinite;
+}
+
+@keyframes toolSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Inline approve / deny — sits inside the chip, no extra row. */
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 2px;
+  padding-left: 6px;
+  border-left: 1px solid var(--color-border);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted-foreground);
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.action:hover {
+  background: var(--color-accent);
+  color: var(--color-foreground);
+}
+
+.actionApprove:hover {
+  color: var(--color-success);
+}
+
+.actionDeny:hover {
+  color: var(--color-destructive);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

@@ -1307,3 +1307,93 @@ a:focus-visible .animated-underline::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------------- */
+/* Agents messenger — Telegram-style list and thread on the coss palette.     */
+/* The scope only sets typography; surfaces use the shared coss dark tokens.  */
+/* ------------------------------------------------------------------------- */
+
+.agents-theme {
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Turn / steps disclosure: grid-rows accordion, symmetric 250ms both ways. */
+.ag-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-fast) var(--ease-smooth-out),
+    opacity var(--duration-quick) var(--ease-smooth-out),
+    visibility 0s linear var(--duration-fast);
+}
+
+.ag-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--duration-fast) var(--ease-smooth-out),
+    opacity var(--duration-fast) var(--ease-smooth-out);
+}
+
+.ag-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Jump-to-latest pill: quick scale-up entrance, instant dismissal. */
+.ag-fab {
+  animation: ag-fab-in var(--duration-fast) var(--ease-smooth-out) both;
+}
+
+@keyframes ag-fab-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Underline tabs travel on the shared motion clock, not the stock 200ms. */
+.agents-theme [data-slot="tab-indicator"] {
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-smooth-out);
+}
+
+/* Quiet scrollbars for the list and the thread. */
+.ag-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--foreground) 18%, transparent)
+    transparent;
+}
+
+.ag-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.ag-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+.ag-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-collapse,
+  .ag-collapse[data-open="true"] {
+    transition: none;
+  }
+
+  .ag-fab {
+    animation: none;
+  }
+}

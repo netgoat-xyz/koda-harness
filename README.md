@@ -45,6 +45,12 @@ streaming text, tables, plans, diffs, approvals, citations, voice) and reworked 
   `.agents/skills`, and more) or added in **Settings → Skills**. Agents list skills on demand and load
   only the instructions they need, so a large library does not consume every prompt. The built-in
   `interfaces` skill carries the full guide for dynamic interfaces.
+- **Marketplace**: premade agents and MCP servers from
+  [netgoat-xyz/koda-harness-marketplace](https://github.com/netgoat-xyz/koda-harness-marketplace).
+  Install an agent for a role or a server for Google Workspace, Microsoft 365, GitHub, Figma, Vercel,
+  Cloudflare, Hugging Face, Mobbin, AgentMail, AgentPhone, and more. Agents can be customized when
+  created (avatar, prompt, temperature) and shared back to the catalog with a listing editor.
+  Installed agents appear in **Agents**; installed servers are managed in **Plugins → MCP servers**.
 - **Agents**: each agent has its own role, system prompt, provider/model, temperature, and tool setting.
 - **Storage**: chats, agents, memories, provider settings, and proposals are stored by the backend
   in a hosted MongoDB database. Users never pick or configure storage.
@@ -98,7 +104,9 @@ reports storage availability and record counts without exposing the database nam
   action dispatcher, and dev inspector.
 - `lib/skills/` — machine skill discovery, app skill storage, the built-in `interfaces` skill, and
   the compact skill index.
+- `lib/marketplace/` — catalog fetch, manifest validation, and the agent/MCP installers.
 - `components/skills/` — the Settings → Skills manager (add, edit, enable, delete).
+- `app/app/marketplace` — the community marketplace page.
 - `components/ai/` — thinking, reasoning, model picker, tool cards, approval cards, data table, task
   list, file diff, sources, message actions, voice dialog, secure input, orbs, markdown/code.
 - `app/api/providers`, `app/api/settings` — provider discovery/testing and workspace defaults.
